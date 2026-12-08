@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라플레이 워킹백워드 기사</title>
+<meta name="claude:search" content="교보라이프플래닛 게임데이 워킹백워드 과제로 만든 가상의 미래 뉴스 기사 페이지입니다. 라플레이의 라플력(라이프력) 육각형, 여섯 가지 힘, 꼬옥이 성장 단계를 소개하는 기사 본문을 읽고, 맨 아래 버튼으로 피그마 프로토타입을 열 수 있습니다. 신문사 웹 기사처럼 헤더, 요약 박스, 그림, 사이드 알림 카드로 구성되어 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* VOICE: 차분한 온라인 신문 기사 · IDEA: 미래에서 온 금융면 기사 · PICTURE: 라플력 육각형
+   COLOUR: 흰 바탕, 먹색 본문, 보라 포인트 · TYPE: Pretendard · LAYOUT: 본문 + 우측 알림 카드 */
+:root{--ink:#1F2024;--sub:#6B6E78;--line:#E6E7EB;--soft:#F4F4F6;--pt:#5B45C9;--pt-soft:#F1EEFD;--blue-soft:#EDF4FA;--teal:#2F5E77}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.notice{background:#FFF6D6;color:#5A4A10;font-size:13px;text-align:center;padding:9px 16px;line-height:1.5}
+.mast{border-bottom:1px solid var(--line)}
+.mast .top{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.brand span{font-size:13px;color:var(--sub)}
+.icons{display:flex;gap:18px;color:var(--ink)}
+.icons svg{width:20px;height:20px}
+nav.sec{display:flex;gap:26px;font-size:15px;font-weight:600;overflow-x:auto}
+nav.sec a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;flex:none}
+nav.sec a.on{color:var(--pt);border-color:var(--pt)}
+</style>
+<div class="notice">이 화면은 교보라이프플래닛 게임데이 워킹백워드 과제로 만든 가상의 미래 기사입니다. 기사 속 수치는 목표 가정입니다.</div>
+<header class="mast">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><b>워킹백워드 뉴스</b><span>게임데이 가상 뉴스 · 2027년 12월 8일 수요일</span></div>
+      <div class="icons" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </div>
+    </div>
+    <nav class="sec"><a>경제</a><a class="on">금융</a><a>보험</a><a>디지털</a><a>라이프</a><a>오피니언</a></nav>
+  </div>
+</header>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;padding-top:28px;padding-bottom:40px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{order:1}}
+.kicker{color:var(--pt);font-size:13px;font-weight:700}
+h1{font-size:clamp(28px,4.2vw,38px);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:8px 0 22px;text-wrap:balance}
+.summary{background:var(--soft);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6}
+.summary p{margin:4px 0}
+.byline{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px;padding:12px 0;font-size:13px;color:var(--sub)}
+.byline .tools{display:flex;gap:18px;color:var(--ink);font-weight:700}
+.side .card{background:var(--soft);border-radius:14px;padding:16px;position:sticky;top:20px}
+.side h3{font-size:15px;margin:0 0 12px;font-weight:700}
+.push{background:#fff;border-radius:10px;padding:12px;display:flex;gap:10px;font-size:13px;line-height:1.5}
+.push .ico{width:28px;height:28px;border-radius:7px;background:var(--pt);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.push small{color:var(--sub);display:block}
+.push b{display:block;font-size:13.5px}
+</style>
+<div class="wrap layout">
+<article>
+  <div class="kicker">금융·디지털 혁신</div>
+  <h1>6천 보 걸으면 건강력, 친구와 걸으면 인싸력… 내 점심시간이 ‘라플력(라이프력)’이 됐다</h1>
+  <div class="summary">
+    <p>- 교보라이프플래닛 라플레이, 포인트 적립 앱에서 일상 성장 플랫폼으로 진화</p>
+    <p>- 건강력·인싸력부터 보장력까지… 내 일상을 6가지 힘으로 보여주는 생활 지표 ‘라플력(라이프력)’ 제시</p>
+    <p>- 미래의 위험을 대비하는 보험에서, 오늘의 삶을 함께 키우는 보험으로</p>
+  </div>
+  <div class="byline"><span>게임데이 취재팀 · 입력 2027.12.08 09:00</span><span class="tools"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>가</span></span></div>
+
+<style>
+figure{margin:0 0 26px}
+.hexbox{background:var(--pt-soft);border-radius:14px;padding:22px 16px 20px;text-align:center}
+.hexbox h4{margin:0 0 6px;font-size:17px;font-weight:700}
+.hexbox svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.growth{background:#fff;border-radius:10px;max-width:400px;margin:6px auto 0;padding:12px 16px;text-align:left}
+.growth b{display:block;font-size:15px}
+.growth span{font-size:13px;color:var(--sub)}
+figcaption{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.55}
+.body p{margin:0 0 18px}
+</style>
+  <figure>
+    <div class="hexbox">
+      <h4>나의 라플력(라이프력), 얼마나 성장했을까요?</h4>
+      <svg id="hex" viewBox="-170 -140 340 280" role="img" aria-label="라플력 육각형: 지난주와 이번 주 비교"></svg>
+      <div class="growth"><b>지난주보다 건강력과 지식력이 성장했어요!</b><span>건강 습관 3회 달성 · 보험 지식 5개 학습</span></div>
+    </div>
+    <figcaption>라플레이 첫 화면의 ‘라플력(라이프력)’ 육각형. 점선은 지난주, 실선은 이번 주다. 아직 보장 상태를 확인하지 않은 고객에게는 보장력 칸이 ‘확인 전’으로 비어 있다. (가상 화면)</figcaption>
+  </figure>
+
+  <div class="body">
+    <p>지난 수요일 낮 12시 43분, 회사 앞 횡단보도에서 김라플 씨가 동료에게 휴대전화를 내밀었다. 출근길부터 쌓인 걸음은 6,420보. 식당에서 회사까지 돌아오는 길은 어제와 같았다. 달라진 건 옆에 한 사람이 더 있었다는 것. 지난주 라플 씨가 라플레이로 초대한 동료였다.</p>
+    <p>걷기 기록이 반영되자 육각형의 건강력이 자랐다. 친구와 함께 걸은 기록이 더해지자 이번에는 인싸력 쪽으로 모양이 넓어졌다. 산책길에 둘이 함께 푼 보험 퀴즈 한 문제는 지식력을 채웠다. 육각형에서 아직 비어 있는 칸은 보장력 하나. 동료가 자기 화면을 보여주며 물었다. “내일은 한 블록 더 돌까?” 걷기 포인트는 이미 받았지만, 두 사람에게는 내일도 앱을 열 이유가 하나 생겼다.</p>
+    <p>특별할 것 없는 점심 산책이지만, 라플레이에서는 이런 하루가 ‘나의 성장’으로 기록된다.</p>
+    <p>교보라이프플래닛이 운영하는 디지털 플랫폼 라플레이(LaPlay)가 고객의 일상 속 작은 실천을 더 나은 삶으로 연결하는 새로운 금융 플랫폼 모델을 선보이고 있다.</p>
+
+<style>
+.body h2{font-size:20px;font-weight:700;margin:36px 0 14px;line-height:1.45}
+.body h2::before{content:"■ "}
+.powers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 22px}
+@media(max-width:640px){.powers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.powers{grid-template-columns:minmax(0,1fr)}}
+.pw{border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px;line-height:1.6}
+.pw b{display:block;font-size:16px}
+.pw em{font-style:normal;color:var(--pt);font-size:12.5px;display:block;margin:2px 0 8px}
+.pw p{margin:0;color:#4A4C55}
+.pw.hl{background:var(--pt-soft);border-color:#D7D0F5}
+.pw.hl b{color:var(--pt)}
+</style>
+    <h2>잘 살고 싶은 사람들에게, 잘 살아가고 있다는 확신을</h2>
+    <p>누구나 건강하고, 경제적으로 안정되며, 행복한 관계 속에서 살아가기를 원한다. 하지만 바쁜 일상 속에서 자신의 삶을 종합적으로 돌아보고 꾸준히 관리하기란 쉽지 않다.</p>
+    <p>교보라이프플래닛은 이러한 고객의 고민에 주목했다.</p>
+    <p>사람들이 더 나은 삶을 살기 위해 반드시 거창한 목표를 세우거나 큰 결심을 해야 하는 것은 아니라는 생각에서 출발했다. 매일 걷는 습관, 새로운 지식 하나, 마음을 돌보는 짧은 시간처럼 일상 속 작은 실천이 모여 삶을 변화시킬 수 있다는 것이다.</p>
+    <p>라플레이는 이러한 실천을 고객이 직접 확인하고 체감할 수 있도록 ‘라플력(라이프력)’이라는 새로운 개념을 도입했다.</p>
+
+    <h2>내 삶을 키우는 여섯 가지 힘, 라플력(라이프력)</h2>
+    <p>라플력(라이프력)은 더 나은 삶을 살아가기 위해 필요한 여섯 가지 힘을 의미한다. 라플레이는 각각의 영역에 맞는 생활 서비스와 콘텐츠를 제공하고, 고객이 자신의 실천과 변화를 확인할 수 있도록 했다.</p>
+    <div class="powers">
+      <div class="pw"><b>건강력</b><em>걷기 · 운동</em><p>지난주보다 늘어난 걸음 수와 활동량을 확인하며 건강한 생활 습관을 만들어 간다.</p></div>
+      <div class="pw"><b>멘탈력</b><em>마음 콘텐츠 · BIG · 아토머스</em><p>하루 3분, 자신의 마음을 점검하고 돌보는 기록을 쌓아간다.</p></div>
+      <div class="pw"><b>저축력</b><em>저축 · 재무 점검</em><p>나의 저축 현황과 자산의 흐름을 확인하며 경제적 미래를 준비한다.</p></div>
+      <div class="pw"><b>지식력</b><em>보험사전 · 상식 퀴즈 · 라플피드</em><p>새롭게 알게 된 보험 용어와 건강·생활 지식을 쌓으며 현명한 선택을 할 수 있도록 돕는다.</p></div>
+      <div class="pw"><b>인싸력</b><em>친구초대 · 가족 초대</em><p>가족, 친구와 함께 활동하고 서로의 성장을 응원하며 일상의 즐거움을 더한다.</p></div>
+      <div class="pw hl"><b>보장력</b><em>바른플랜 · 보장 진단</em><p>내가 가진 보험과 보장 현황을 이해하고, 미처 챙기지 못했던 미래의 위험을 점검한다.</p></div>
+    </div>
+    <p>앱의 첫 화면에서는 육각형 형태의 라플력(라이프력) 성장 지표를 통해 지난주보다 어떤 영역이 성장했는지, 앞으로 어떤 부분을 더 챙겨볼 수 있는지 한눈에 확인할 수 있다.</p>
+    <p>고객은 자신의 활동에 따라 달라지는 육각형을 보며 성장의 즐거움을 느끼고, 각 영역을 키울 수 있는 새로운 활동과 콘텐츠를 추천받는다.</p>
+    <p>가령 걷기 위주로 활동하던 고객이 멘탈력에 관심을 갖고 마음 콘텐츠를 이용하거나, 퀴즈를 즐기던 고객이 보험사전을 통해 자신의 보험을 이해하기 시작하는 식이다.</p>
+    <p>기존에는 미션을 수행하고 포인트를 받는 것이 활동의 끝이었다면, 이제는 그 활동이 자신의 삶에 어떤 의미를 더했는지 확인하는 새로운 경험이 시작된다.</p>
+    <p><b>포인트는 참여의 즐거움을 더하고, 라플력(라이프력)은 지속할 이유를 만들어 준다.</b></p>
+
+<style>
+.friend{background:var(--blue-soft);border-radius:14px;padding:18px;margin:28px 0 8px}
+.friend .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:560px){.friend .row{grid-template-columns:minmax(0,1fr)}}
+.friend .pic{background:#fff;border-radius:12px;height:150px;display:flex;align-items:center;justify-content:center}
+.friend .pic img{height:104px}
+.friend small{color:var(--teal);font-weight:700;font-size:12.5px}
+.friend h3{margin:2px 0 8px;font-size:19px;font-weight:700}
+.friend p{margin:0;font-size:15px;line-height:1.65;color:#3B3E46}
+.stages{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:16px;font-size:13px}
+.stages span{background:#fff;border-radius:20px;padding:5px 12px}
+.stages i{font-style:normal;color:#8DA9BC}
+.stages .last{background:var(--teal);color:#fff;font-weight:700}
+</style>
+    <div class="friend">
+      <div class="row">
+        <div class="pic"><img alt="교보생명 펭귄 캐릭터 꼬옥이" src="data:image/webp;base64,UklGRpggAABXRUJQVlA4WAoAAAAQAAAAzAAA7wAAQUxQSM8HAAAB8AcAtGk32v+t2MkNbmyPbdW20kknt27Htm3bU7vBNKmNYFAlmRRJaivWzb1rnucJ9t5nrX3/fCJiAoBNz8zMzPPYxY8zR4KWO5lM6dnZ2Zux+znZ2T+ZTC561XtWU1Mrim9qyhmiTcHBHxU0o3R7wQ/Bfjr0XWsrKtpaOdlNc+LzN6PSOyYF6MwXNlT+QKqu+A3dhkY8/K2rlkwtQaPOd9KPqHfQwH9m6UbPejT2eK0IGFKDBm/O0ghzIRKYoQ2mQqSwOUsTQgqRRnuGFgTtQCpbsjQgpAjptI3lby1Sut5DjXv27du37w2ael0kBec4qXDXBfzf1yjq34DEvqVAdB12/CZBZUhtRYq8BOz8VWo8P2wlB8vl5XYBJxGTigS3jJXV42xXHidmJUW42lPSw9jVmj6k9DhPEs6VE1jYJSx2JsTpN6S5Ll1KDHa9zULI+0j1D84yoruBjzjRUUJW85UyQrpTF0BGz3Nk4TwZ73cHX6PCYxbSfUxGcbcq4ohIQcIbxotz394tnE7EKspwtUnYtPbuZRKxnjTsKWwKdv9PfxJS/6GtTJTXbwKQhoeQ9n2iIlCg7X0SphF3+kZB4TYBuJoC52eIw3cUOt+bgOA26lYFiwkSghYCLmunDtPFfI1CxxCwBsl/TsxGMb95aFClkKE1YmyBGlQmZBKKbfLRM1OlINtnGlQqItAuCFdoUPNMAddaRS0x3ir68A0Bq1F0xdVGCypk4NXu9asXhhajTUWGXHNRfKbRJnF0PToUBY6Ey2ONjoRPGxLmvYUbv2y7lAtGg9XcrEDJhlvDzDVWR+L6Y+hIHEVH4qE28tZy8hQqaLg8Bt7qZAoyEGslr3ZMR0O2chCK5O+FDt1qkAP/QvLKOvAvsLMAE5nIRTU/NN6DPFxXp8gY40Xv5iDuFCqaaTzYSF0pADyPfCyjbr8nTLIrYyEgmjrMj9+EqlbeSID7J9RhFSq7BCh8iDyFV5AQtk8XWq4jAZ7RhTZfGoJOa8LzLjTAk5pwLxAZfEAL6gZTAU9pwUog03xcA9qupAOe1gBrICGmKv6ecSEEHufPAqR+yd1PPrRcf4I3qwmI3cPbs87UlLJmnwrU7mHtby9iXEdf4syaAbTG7mpHzl8GUr3fKUfWDyeTMqIWmf8UCA1f1oDMz3chJGYXcn+xL5AZ+G45sr8RyBzUgPzviqYiLq8WNfABIPLzdtTBL5xJ8B28GbVwgQtQGFaMetjYD4wfGPtmBeph83Ag8CvUxbpBYPjo14pOa8N2MPydl1Afd0YaLS3/IurjzlAw+KuokzsjwND+/fagTu4yg6H9NqFW7owEA/v1/acatXKXGQzssx41c2cUGDf5ucOol/UbzGDcG0+iZrYNBuM+dagGNfPcCDDuQ6ifC8Codyw7bteQpnuM4TwDNTXHCN4DDtp1xXq9eh7LUGMXqJby5HnU2Y1mta6oRs3tp1KfhY2ouy8r5HsC9bfeV5WUp+ptGmT/Vg3ny6tQj39Uwm1+K2ry5nAFgmehPveQd18ravSbTpICsppRpy+C3OQK1Ovau6XEV6Ju/yrB7cF9qN3fSUhFDZeQXKFjXwuLO4g6fuY6QWkVqOc9BL2Amn6zINT1zx2Lc47FUcfiTIxDgd+KOaRtX4hJ3OtQQJxRGrOKtMR1RqkRbLP6wVA7b18KAgjIaFJt+70RzgCeBbw13CAKoN+0cqtVEavV+sxU6HgZb3i7OAA/s9myTV77qu/MZjN0vpi522T8r6vFYrFkt4h+1WKxDIau33REbzp0DRQNAjOQ+euUUDmTu/m0eJ/h7gQtrvXcVdPSs9mhyEHuD3uTsog9+3sOBX5MykL+PqLEM8+hGGZ3LPD/T/mSkpH8nbuJkltOslcFpM5j7wQti9hbQksOe9fT8pSVuztpcW1hLj+IFo81zH0CxA5l7ntqxvPWnElN2DbWSoHc5az1pOdnO2MNt9BjsjL2I9Dr8iZf7W8TBFdVsXXeiSJYxdYDQPJMrsriaPI4wVP760D0VZUs1ThTBRs4upjhRNZ0juYD4W8w9A5lVx5h5ycg/XtuGm6mzX0ZLy3DgHj3UlYeAvKncLIrnj6YUsdGaRhwuIOLfTHAYno1DxWvApOpVRwcjAE2U6rpK38NGE2tom53DLCaWkVbWTgwm/KknbDd0cCvxUZVw8II4LjnQpqsI4Hrjw4SlD0EmA40e99xiZrjWWEB/hxdPW3aKau10U6NrbbVenDatGRW3CIiZp1A0qs3TIgIZ+LyB3NsNqTf1vZMHAMxPx9DNis/jSIu7TXkteXZGMqSDyO7e9O8yUqrRI77UJV2GFneGUVUPqq99m2JhWrhLzQNqlXsQZD4pmIXbiVpPCr+hIz3FcNeFLk8p9qzMj5T7W9ngkztih29SUaP84rVUOT8uGJ/g9Qjiu2gCDIUe1TOm4r1BIp9Nih1OFhO4gmlztxIEvyu1JMg+QOlfgCa4/YptNRPVsAGhYpDiIKEUpsqK7xAesA6ZQrDgGy/R1S5ECXPfakqNUFAt+8fquBn8mahqheB8MDVBQUFBa0qlMkb3sG6gk4bxDXcRFjH/SYInFbT1GFLJ3/Lu6WpqanpK+i8x4RHmrrdES4hT6y/qcPE7LWquJpMJhN03dTtJ7Kz/0TExSx10XmhIoqGFGPjPTIAAFZQOCCiGAAAMHkAnQEqzQDwAD4xFolCoiEhFYqmVCADBLKBOgEqATpkfXo+Uc5bm+cQ+bjzT/qemj5g/6qf7L+q9ezzAftF+x3u4/6L1megP/Y/+B1mfoHeW1+6Hwpftx+3ntX5hJ+Gf6m/xr6aeIH4P8fv2Z9i/Jf6g9pOcS9R+EPzP90/br8remn8p/mv+V6gX4z/M/8d+YH5k6JB3c/3P5gec7/Veon2A/5nuCfzj+g/6r168Gvzb2Af6L/ff/V/k/yA+mX+x/7n+q/Kr3bfof+Z/7H+Z/eH/GfYV/L/6j/tv7h+R/zZew39qv//7mv6nJL4AKvdUo6XfI+0N7vlnyP2ElxYVIHJ18iwE1dUlQtOj7RRCyb0KoWRWXbrzVyfN7ijBX5rdTayWe8lBpOwmJMvcjg1+yKL5/2JvkMD+KXvZXpPFWxIxgH9XGTE3xCiETxDnIbxoekx9qvl5oppLdGnPjAP0S2nAG5YZVNYBROmMe6NZPfDx/qFlSnk2sYN7sSxVlTK8pOCwXU3V5UfUh3TywlOonWCzwTaiUFUFP3/lBrr8ebl+xrrc1Spd5A26RzXC5XuEx5FOoR9qZYwrEsn72nUv5UyghO2BDS4pTG5hWEwnLHdIvUe16JIqTmxawLx3ftINZltIPDXfcOl02fAHxx9QMhWt0fer5r+e4KycIPplhJOHIGW1fbWVUWhEJ0gbp89mFjn7Ivb/Cthkjix2+buOFaAeptbduJiyuP5mel//5bGXmPSDyKRYglyX/ArtimozuUoyUT9VC74eBo24z/gnIbKmiFi90zjLSnomGjUGm/5RUKtKATJNlhBTmaYnDZz8jga8KfEn3gwBkDQTnoLUJJLzq1OANQl4YWgHKaI6Q/p+I8me0WQwzwJEWBQSFAGki7ISuMOMIeGDcOd2OdEEc/XIUZfR0wd04EPJcqj78XfILisHhAYwi5tH5I4PGAbJf/6sm1K6H+qcXOz15AHrHw+7juY4vyKkbX7h5xYiJGN1wHG/16CR6OtXxYl2lZbb8s6XhmBA1FFWFnTkG4cUAfUp2I2dkmAERHU3V4xOVLXU7vfEr2NHBtN7oZxE5QAb5oNd4ZEXJWN63Hw7ectFtgatLzmly6RqHno4zv383YFeoiRBk4AlU4djRBOMO9xdec8sIVZGrBi0d+zKwzi3M5/Vj0KE2iBwmLPhb70/6Ad7Qkh7EL6U2PpasPdbYdhpRe3AbGyXU4/QxDsT/hhevcOuSukIKZ8gJQDfPLoH8fKBe+JbpYAMHr+E73meWPCNMRoSHT0gDEFgJC1ViGe4cwAAP7+7qoFD/FUXZ+6fjwfgF2Vxj7aH91thlVhkQXnfykvKACIF7mnYDbhpEaw9KGzQGxm7oVAdwA3KFxGKfp7Hyff3qaNX72JwHR+mPcKdHy2wWbEC2KL20/deJGMyg+aLGuGho0FBKac+P9/N48grT4GYPPQLn87ws4bI7r2b6mBxfgCFXbXyrW2iq1y842X4+324+Wiuvi6x1Xq7Vx1kfE0oR72XOU18EIA31oqwthbOiROlEVA84hHMYf1KytwZNlevcvkXVdgj5+u5U3m+95W/3RMoentXeYG7e+jQM8FdSjFAxguGYrr/4ABs/uJAAc+r8TX9ZnQcpXiAINf0tpwGtTqDRQRYIIS0TW9Ph3L5MChRwWb/5bzs5NW3vqxx67i7CZe4GhITAWYPebgKC57SwZN+x0F8i+aoxoY6nMT3NuKGGlXnOzIqx0pDsZB02n3mN1smjx8x0HwL21F9yBp4JHwp8L6X2Dw8/9BcGO73+jLO4ePuD3Osd3Jxym8MQkZQ1zZoUvb9pMHgR7zwYCsu74tBSLbFGMXRcYGXsiIUrH5WPfAi5IyNkl4K9tka5NEA/4Qvy5LZLGy3P0cP2DCsV5uvv+ZYIebKmWYEjteS/m8bENCvk32qwVgRWJkVyIwMEzMCD//iOjwqIQtHA//yOLuokZkbsDtKmFurhXtNdlF9M4wROk6As2k+TzE9w0mKxcWK7QmQ/T9t0gZ7ci8C1G3DOXvg4sAUxsiKsMttVEm03zL8dTWBxVjFTdA4f7G+wzezKMbEvarTnCti0EHOdnagsnpJZXW0F+BZakPaZ1QbQ4PsjBetg4cUsarO2mT2M353BQFr+C9OPgqyLm/PAWP3TUCZ4UjFX8kXrW/qRpZapOrrUPgUTUclDdlt5GEffgUo/1OrgnVpbG7yYwvWY51elzuRFu6tsOLQJmXtXlQtcITVut8Wg8cJ/rU8UDlXfbEiSSJqzBU/vnIK0D8aYMZjvFSRVybcpwwbiPpnARVl5j7+PhXbe4S7iQDTsLI5LT9jZRc7Wglj+EXWqKvd9g3lxdCbEvJE9EjEYrlYnSyFL31N0CWKu11U9tebruUbvNEdxeuf+sdk8gfN79loWEafvAo7VqUQrlIZwgbfNqHEhKNfQraRB+dFZaM67jXWPyeSneHBO9nNkIIRrva/VnEygbtyrdWUXGuCEXZE/dbzwCsGXaYHGS5EQ+s5+fdN81Ga3GwDut+anGHB0+Ug15n1wyaNZWTKDPLe4Dpe6rh1Gy13OF2PfBmdGUrG/Y6QF1JgqvjTrFz+5VOB5//1aBsf0xrFrXA013E2RTr4Q4VdlgKWRTegjphuJX3C/ti62EsMxDWfvRt/9p9A2wXLFhy6Gt45Z4mtAvD2PUw0L54S0ucoR088FJ8w9u/GQNkQi7qoADkmR3fxf3c0At4jyakXNPl1sM7erjiRZtrfx/fTZi5Bpkfmed+iVEOxjATb2tGes5cm/6zqZGDkIrdUj4bY+0uORY/j6Oqf/klFtFmzQiHq906KkLnmCS3iHWiDJyVJXKN9SIngYFIqvsrJjfMNbHr8QdeUTYZZaJahOIqP8sa3lg4BG1mnM5qygsXnl7D20M+Y9609/gm21kLU9WX53jyvHSxby/47tGKV3haePtPhy3TJC3hSbCbSvQ6LvYFhaEPYMzudOD5kMSoY8agcOE8NnaRGJfg7XMkbulARXsNomu4G1ER06jpXj+2RzrKO3WtrbVjH3TLfhoBqp71p2sbFpCY4ql7r8R00z2lEyXXH2A/eio8Pq6NfsC5Eux8V1XzHpQ9DjVaDOVmLn4Ms5/diRva1C1le/lbYPZthc4L3rKj64zPsFQwU3jvhC6R8bde9vN1CviEZ6V558zxxtXTfWj8b4m/KpCljsClJzCf4kE5M9iDwzEhlNYduw4Tb3H3pL3GRlIz3ev3bM+5io+8x2yqgKwZlW0HY7s47F3V0JMPICXAeK+Df88fKqToiam5wKeTanbbuzFF4iFoZN8YKwprEvgNYjeA1046qd2zDOImV3SNqgTInEMd0qFhofn6BpmAipxEaLGDLJWhudGFInF16bom9zQYnuL5TKFb62VvcHbeqMTe+2HWfahyeIH7UUoiurPOqhnnU8MfERngSyZmrn5w2gqyUbfYf8zaYo20w4W6nqS9Ono/r7ybdZ1sUtRTDTCEYZ+NSsDG2+lrWi/LAFC8rp1AU4Fwd4S3dQRCYw5xr1F9cN6H+PUy1AFfhu2a/lXgam3fiGFddHMSKVkLeF2ifV32pkIb4+sT3mJ2r35QblBO//3dTl82a9D0HF+PyXpQ3yv+V4vhqc2+Dz/668b7rDQI92OZqaa5fSn2MB9iITQeKI5C1suMa+tU9gnyYO69EefP/65whBHxkqm1OqjQ4i1fdfduAeE3aUVMC9LCflMp++VfnHdhOEZuHzcKy1pQ39ryIGwkxXzmGOX+LJ31t+v4/6DPpUTJ+gUw7lI9LvMEzFwnxSJHm//7TcPBQgtaydoSmcBXkljM4AnerjRHoNdV/aRr2e//VPX/+XpVgTGj7g3buUxP3SpncrPfG2VwyXW7xa3KPCPlEoRhKTa/bB5/uaB5Ojm/O+E1Ma9f/mzy8EyhpiVmUkYtybOwk5PmVahbMPuXUe8BMT4jJsz0zHpZY4FDq02A05xblnuliJwD3WMLE3ben+k7N6Sg3M+VCW72h4hUF2R4tXQhS7tCqH7c6Sdw0+mV39wAZm/j1L3B11PnPc8aXuzbGjRlW+LwpUWiWuNdGqsxqEexs0QEPtP/wz1CJynYLmWriOqjwr0QUvveKHFPsVDDe8uOXml/b+bK1zSasZPuadpkdUKcT4TK8CsPH50pz5ooNeZa+XgtSaDEdAm8pQ+PpjFB7eT78VtcDnqkTgcE2di7RrqtfDdfIjubAU87AFzYjQjc5qimFGxjNpUxZJAq1mfc1nkrbSh8tzG1eF/36tdZ/zwXV77sRQmyvr0vESti4bGVwT6LlL+g7A+O8tkVN0sbr6yHPOBC3uZtnMrlmQ1FDCMZjzfCY4qDIlFHy48NQvNAtHdx0RFpjwJvfG3GTMCAf48xImU2xNRXp5AyoCqvqSMtNyGR8zqFP4vacGZw3tQ145G8aJNuLKYhRg0/5rOxTYAaAT25/cztU+NjRH9ODam6alNAfSoE2yY+bdwZgVn9XBusKDbeqCj9hh1Gft82H4kJ6gLRQ30Gy3R5DQnB7tQipOPzw5kh4yKAfnaPHGWLbWD0EvFAJjqooEoouhI8L4/EXzKHtFF7hnZfrLVpyyOMzkfSlQLDeK3VCzdK7H2XCrYX7t7LrCIbhmFO93qbtXXz+pKMnW0OXcTTCvvaQNHlTBN/QlcPhC2NHeEISRTNEzMuFEBE9hF57TNbL1RoqDrzs+2EGXtfzOHQcMAyDTFx+6AZxtND9sXpdPx7bM5UBfTFDk+HuQt7IK5Mc9kDXfvomaUAto+LnRfz2ef/BGLnsBMAYeuTIPLW5PTnciMp+OMAXgWAScCtHOHrI36vymgrL+9S5WRedijaVyFV2t1wlNgsPDb4ugwD2C+VfwiUhrZfNt5iFmg6uzOsPG/9RKGMt882Hg9aPo284GpBR10MvTva9mlGZf4nNz4RlGkwPWEieD3KJIytNIupvlxKUH6AXuxC1CXfrt8cw67L5So4JN0m4jluoMOl6m2fQcZj5RLaDiqX8Amssm18EyqrFK+SR4yTKnaOoq8ogURVLLgY1TLfE3jcVywmmIA+ODtP1YgT93UZJ+f4epUp22Pes+5PIJO7tqtxa97OKImPFBpvbgqa6Tb8NBEIdFk96VFYbcJHOTnA5+8KXJiq/Qu6mbVDN/WLiw3BW/z+ij0o8pUM3ehqCRK7BVsScE0G+VBDTIWtH8TRpOHBzB52AxI+mGNWVD5b/5owLn629reNV3FCwL9xbWnpBtdfM6z2B22RFoMs4y3qErurCkSMVg/pIu1Y+nx6A+mTBi75XLOuaC80HPw7gLHHgFf4fiIEbhUvdLlG5EIfo75VgmwPmVXvhk8f8Sb1U0vg2cfeLibXManr6oKHSGHEbS2VZyxqTXoWXqVP9OoOxc2yosdKre4YGTYaO0vHB2MNdODz8YVTaBDCNtAK2W2bSYnf2pZO762c/3fWJJspPc/+HrTCcqk9l/Eu0v19xGBjzX6nhLB8iQlxkeHd0c3Qp4PW3r04iqq1aox8mTFpws/job7TpWFHh3kbtUpMrMqA2a/8/9XnJTs6xKecXUJt/2rnWwXFNCjPLpPZ2w8gLM/gN68XawEGYoBn8YW9kE61C5Iq1bBnPPeGe0Kiwqvj/Zx5l0XWvxm5hbUSthWlYOKAHn236qF05gkrtFmPpV4DZaTo6XQTq3hfrrlM0OidtzPzV707nWVtyM57F4Fi+x5440TlDG3QIzfUlIJHpWFsDKPf3xQFL/w4QqBy96UgReBdc+FZp6gnHSFhiycTu/bRhNh0yow4BgoMlbfbPpDo9/GNtl8aWjbJ6fykUJPO3YcSXVUwEeh2YuTDUhP8+S39dZAqD6b85jSBG5YCo54xrckfYmGKFb4vkmba9egZujEyKEDKgRSvLRxWsBz/kLZKhZeR+h95cjLOGtsNnidxnbxzKT+onIMHakrncZY8GgWCyv3lt49fDrqWBmH9oWVMpU2NXWLbeRcIKeFO6pjCPwV5wH49e32vwz+xZdgnVtl+zO20vp5Y++z84uWq9AgAsELXK7ho2eQq1a4xwqRJxLhc/pN9deucJDKTxW8x/8tEj4KA7luiy6/T7FETFmbw9nD026E2r9y2Zt9or9J1OUWtOnLleBg2QEjN6mh1UJwKJLVOw5sNnSTV3DyWP2mK674hvPMo2Wae49J1piLLxf3ywTtuszL+j4Zl+maG6cELXynhd+2Hzk1ulrQUXBOJkEHYcYu+C/vkOF2Srml6zAUr/v4zJSisOFr9jru0gQW/IyIG7QQZVLaMR3zCUylYdtakyoTE42bDg5ch9YetYOBME5MGNMxZg8jynq0cBWuVB1GJJVJhLbnyAtpJXna3rVjQ61BlXDxNdMQKkzeXNQniSnCq8fTR6sd2zwHJgz4SwZQOO8Umv3ONIjo0okFBfz/9UIW2+RXq24C2HnO30j1zDcwKuCLfwuBTqIEFidgPcOv2yCLpqLTptmvKrOL+tBFcZo/4VSxjqBWvzixhpL3abII5wGjitLUBdTRVvFUw+x2osWYjTAfqvdJoTX1spVNKSAA3it+90MX5hxLPDb8KaAnc7jyB3jVV5dqJ6nJQPjz6euV2vUL8NHfqcug40n7y1ehO3bBAP0lkcOndb+Vgyxu1C7QivWI3CwIKYlgWNtcLh+bZU5TjZDwgwKbkEagbCY+lPddvhjYTW6UksxhMqegVmZg9ArzN3rM4xJrmLcGezVpZMbW53g8BOZkMPrhPLE2eXf2kTG7XSJJ5urzrjemqU02gWTCiXrokz7iETuWGUzju5njcKqDAVp6gBnbpSHXtADfRtLI2r1xNOiwFB6/jx7sReArzMlKBJr8UfiMVZxcnQfWKSGqt5k9uFDie0cwbLc2XDty9ytOTYjKGU/zv1zKsrwMJGckQ41JaDYc7y1ODUUdwxM8shbi94CmLw+hebNNTzjIaCrzxewlunEl9QpOBni6WmslUIWT+huo8dbmeCE2nq1DRx1wA0o0rn1H3DpCUVXY4UgXh50aSEWnpNL1mrMSqpooAAW8WbUY/s02HVC92q8NiERkRcJDHEeVcCnCqZfynMogZlptpfpEvbYuraho1vYaOOvX1a6tBxKXypNZussb7HqBAqS/tdByggkbbmSmftMYlfCKDe8x1v+ozE+JUhtQs+Bdgc4x4xaWFsy60xGrh2LZZ7rpNXpuJpKOXs62n+ZJkOzjd6pgDduOWrAt2bCA/kZxgZTscrtrt+udmVtXlhLRAJtK7E7fjB/Ha3GqnOaz9e2Ybw+hvO2t9rKDUfN0R/NR3TMRuvYy18IBDGvS9J5aitnL8oBUORXqJIO9T7KZvm69jQsJrd9x2Mw6lbE/eXaALLwPR6W6MxjKQiXT+o4V2cuKVt2FiugE8FudTYl8zLBciSDisGqzf3+vpa3hO7SoRYtz/soC6O7ttg8Tp0dwlMctLZ3QWT2LsW9u+BrwntCsyQvmt/CbiMtI82fop0yAdGOq6eaKkiDtWk6xG5uF03xvdOYpuo1t+Q1R2ogHfwLjhmBCgzHqe2HpVt3xI5Dtpmf1MSRIF82Ak9yHXwFUpXwkWmw+GunhbY3iqMLCjULXJfonAiieOkGqkHfQOcje1wOymqG4T1kutCwAm0AbpdBzCza8y8y0l5Q85lxLVjRYvLVGb3aidpIIbrJBhH12yZcxPBGDCR9DwhEpVBeaUTfS1G1Rq202jZjpVJZAWYOcazBCl17SJh5gHWj+Sl73/85/j5ZgJMPq1bsTCxSBjoHLBeXy4/AXVKHcqrmgYszbcG78CEkHsYnMKgNFabwHe7KrUKbvg1iVh8qUYfWnDopUV9FFLJZmS8AQIgIxK3s+m/6IJhGc8ybgofrPoh5ESLv9wQYPv9sQEChMVy79AaiA0vzF1KwYgn/EfpBuAJImUQLlK/luIecXeTI/+86MM2BJ98GaWwkdUeSNCcglzasnHzI1/2VI8DF1ArZBPHPu36yZiF+zSE+xbo13brNMj+dlzCV+qXdMn0KwENdETvPJ4TIEh4/KW1WMjc30cF8SyG0SZC9REKfSI+te3LMm9vQD0U+nIqDYPkNfGssQhPSfGuWNiursg5vu7wl0KMBULV73I+MrjtgpdtYyTYi6LSymmr//0s83Le+u6OzshVf6rHjmtnXK8Rk8m7dh67gMLsbITkMhgeQ7rdeFg89B0cGB+onuIrT+Hx4JJztnaVUL4MNJTqobruQzB8LOxMDTW0+qrkpe4maFQCMWiq5p0pR9LtEbqvwsPS1+GNda8bRFaIGVmlyrJ/eRryuh9fk/ehgBbKWcESUDFrWER16ZWBUswZvBxMT3//s+a/goEYQS62vlKEAvo+QU3mE76G++4VCJbZndsjEorvRV5ZQt2ITRrtXQkgAAA"></div>
+        <div>
+          <small>함께 키우는 친구</small>
+          <h3>라플력(라이프력)이 자라면, 꼬옥이도 자란다</h3>
+          <p>라플력(라이프력)을 키우는 길에는 함께 자라는 친구도 있다. 교보생명의 펭귄 캐릭터 ‘꼬옥이’다. 한 주 동안 키운 라플력(라이프력)만큼 꼬옥이도 자란다. 걸음을 채우면 꼬옥이가 산책을 나가고, 마음을 돌보면 꼬옥이도 편안해진다. 여섯 영역을 고루 챙길수록 꼬옥이는 다음 단계로 자라고, 비어 있던 보장력까지 채우면 비로소 ‘든든한 꼬옥이’가 된다.</p>
+        </div>
+      </div>
+      <div class="stages"><span>1 알</span><i>→</i><span>2 꼬물이</span><i>→</i><span>3 꼬옥이</span><i>→</i><span class="last">4 어른 꼬옥이</span></div>
+    </div>
+
+    <h2>라플력(라이프력): 포인트를 주는 플랫폼에서 삶의 가치를 더하는 플랫폼으로</h2>
+    <p>금융 플랫폼들이 고객의 일상 접점을 확대하고 있는 가운데, 라플레이는 단순한 방문 횟수나 체류시간을 넘어 고객이 플랫폼을 통해 어떤 긍정적인 변화를 경험하는지에 주목한다.</p>
+    <p>더 많이 걷게 되었는지, 자신의 마음을 돌보는 습관이 생겼는지, 새로운 지식을 얻었는지, 소중한 사람들과 함께 성장하고 미래를 준비하게 되었는지가 라플레이의 새로운 가치 기준이다.</p>
+    <p>건강한 습관을 만들고, 금융 지식을 쌓고, 마음을 돌보며, 미래를 준비하는 과정에서 교보라이프플래닛은 고객과 더욱 지속적인 관계를 형성하고자 한다.</p>
+    <p>이는 보험사의 역할을 사고와 질병이 발생했을 때 경제적 손실을 보전하는 것에서, 고객이 평소에도 더 나은 삶을 살아갈 수 있도록 함께하는 것으로 확장하려는 시도다.</p>
+    <p>라플레이가 지향하는 미래는 고객이 보험이 필요할 때만 찾는 서비스가 아니다.</p>
+    <p>건강한 하루를 보내고 싶을 때, 새로운 것을 배우고 싶을 때, 소중한 사람과 함께 성장하고 싶을 때, 미래가 걱정될 때, 그리고 내가 잘 살아가고 있는지 확인하고 싶을 때 가장 먼저 떠올리는 서비스다.</p>
+    <p><b>오늘의 나를 키우고, 내일의 나를 지키는 곳.</b></p>
+    <p>더 나은 삶은 어느 날 갑자기 완성되는 것이 아니라, 매일 조금씩 만들어지는 것이기 때문이다.</p>
+  </div>
+
+<style>
+.closing{background:#1F1F22;color:#fff;border-radius:12px;text-align:center;padding:26px 16px;margin:26px 0 18px}
+.closing small{color:#C9BEFF;font-size:14px;letter-spacing:.02em}
+.closing p{margin:6px 0 0;font-size:clamp(20px,3vw,24px);font-weight:800;letter-spacing:-.03em}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--soft);border-radius:20px;padding:6px 12px;font-size:13px}
+.proto{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1.5px solid #D7D0F5;background:var(--pt-soft);border-radius:14px;padding:18px 20px;margin-top:28px}
+.proto b{display:block;font-size:17px}
+.proto span{font-size:14px;color:var(--sub)}
+.proto a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--pt);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.proto a:hover{background:#4A36B5}
+.proto a:focus-visible{outline:3px solid #B9ABFF;outline-offset:2px}
+</style>
+  <div class="closing"><small>Play for a Better Life.</small><p>매일의 나를 키우는 곳, 교보라플레이</p></div>
+  <div class="tags"><span>#라플력(라이프력)</span><span>#보장력</span><span>#라플레이</span><span>#꼬옥이</span></div>
+
+  <div class="proto">
+    <div><b>라플레이 프로토타입 체험하기</b><span>기사 속 라플레이 화면을 직접 눌러 보세요 (Figma)</span></div>
+    <a href="https://www.figma.com/proto/0ONsPBvIvJPEQ0uWnPBKYm/%EB%9D%BC%ED%94%8C%EB%A0%88%EC%9D%B4-Game-Day?node-id=15-2509&amp;viewport=-2445%2C351%2C0.56&amp;t=tIW1amJoRzqxA4Pz-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=15%3A2509&amp;show-proto-sidebar=1&amp;page-id=6%3A285" target="_blank" rel="noopener">프로토타입 보기
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  </div>
+</article>
+
+<aside class="side">
+  <div class="card">
+    <h3>일요일 저녁, 이런 알림이 옵니다</h3>
+    <div class="push"><div class="ico">라</div><div><small>교보라플 · 지금</small><b>이번 주 라플력(라이프력) +12</b>건강력과 지식력이 자랐어요. 꼬옥이도 한 뼘 컸어요!</div></div>
+  </div>
+</aside>
+</div>
+
+<style>
+footer{background:#FAFAFB;border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--sub)}
+</style>
+<footer><div class="wrap">본 기사는 교보라이프플래닛 게임데이 워킹백워드 과제로 작성된 가상의 미래 기사입니다. 인물과 수치는 목표를 설명하기 위한 가정이며 실제 사실이 아닙니다.</div></footer>
+
+<script>
+{
+const names=['건강력','보장력','저축력','지식력','인싸력','멘탈력'];
+const now=[86,0,56,82,64,60], prev=[66,0,52,62,56,56], R=100;
+const P=(i,r)=>{const a=(-90+60*i)*Math.PI/180;return [r*Math.cos(a),r*Math.sin(a)]};
+const poly=v=>v.map((x,i)=>P(i,R*x/100).map(n=>n.toFixed(1)).join(',')).join(' ');
+let g='';
+[100,66,33].forEach((l,k)=>{g+=`<polygon points="${poly(Array(6).fill(l))}" fill="${k?'none':'#fff'}" stroke="#DCD6F5" stroke-width="1"/>`});
+names.forEach((_,i)=>{const [x,y]=P(i,R);g+=`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#E6E1FA"/>`});
+g+=`<polygon points="${poly(prev)}" fill="none" stroke="#7B68D6" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+g+=`<polygon points="${poly(now)}" fill="rgba(91,69,201,.22)" stroke="#5B45C9" stroke-width="2.5" stroke-linejoin="round"/>`;
+const [bx,by]=P(1,R*.72);
+g+=`<line x1="0" y1="0" x2="${bx}" y2="${by}" stroke="#5B45C9" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="${bx}" cy="${by}" r="5" fill="#fff" stroke="#5B45C9" stroke-width="1.6"/>`;
+g+=`<rect x="-34" y="-20" width="68" height="40" rx="8" fill="#fff" opacity=".95"/><text x="0" y="-5" text-anchor="middle" font-size="9" fill="#6B6E78">이번 주 성장</text><text x="0" y="12" text-anchor="middle" font-size="15" font-weight="800" fill="#5B45C9">+12</text>`;
+names.forEach((n,i)=>{const [x,y]=P(i,R+22);const anc=Math.abs(x)<5?'middle':(x>0?'start':'end');const col=i===1?'#5B45C9':'#1F2024';
+ g+=`<text x="${x+(anc==='start'?-6:anc==='end'?6:0)}" y="${y+4}" text-anchor="${anc}" font-size="13" font-weight="700" fill="${col}">${n}</text>`;
+ if(i===1) g+=`<rect x="${x-6}" y="${y+10}" width="44" height="18" rx="9" fill="#5B45C9"/><text x="${x+16}" y="${y+23}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">확인 전</text>`;});
+document.getElementById('hex').innerHTML=g;
+}
+</script>
+</body>
+</html>
